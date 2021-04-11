@@ -10,20 +10,20 @@ Administrators in NPK can create new users via the User Management view, accessi
 
 You will then be presented with a 'New User' modal, which prompts for the new user's email address, and whether they should be created as an Administrator user. Provide the requested details, and click 'Save'.
 
-![Image](https://github.com/c6fc/npk/raw/master/readme-content/newUser.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/newUser.png)
 
 The user will then be sent an invitation email, containing their username, temporary password, and a link to the NPK UI. Other user administration actions can be performed using the 'Tools' buttons next to each user. Only the available actions are shown, and hovering over each button will show the action it will perform. Actions include promoting and demoting administrators; enabling, disabling, and deleting user accounts; and resetting a user's password.
 
-![Image](https://github.com/c6fc/npk/raw/master/readme-content/userTools.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/userTools.png)
 
 # Using AWS Cognito
 To add a new user, open the AWS Console and browse to the Cognito service. Make sure you're in the us-west-2 region, and click 'Manage User Pools'.
 
-![Image](https://github.com/c6fc/npk/raw/master/readme-content/cognitoUserPools.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/cognitoUserPools.png)
 
 Select the 'NPK' user pool, select the 'Users and Groups' link in the sidebar, and click the 'Create User' button.
 
-![Image](https://github.com/c6fc/npk/raw/master/readme-content/cognitoCreateUser.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/cognitoCreateUser.png)
 
 In the 'Create User' dialog, do the following:
 1. Enter the email address for the new user as the 'Username'.
@@ -34,7 +34,7 @@ In the 'Create User' dialog, do the following:
 
 When finished, the 'Create user' dialog should look like this:
 
-![Image](https://github.com/c6fc/npk/raw/master/readme-content/cognitoCreateUserDialog.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/cognitoCreateUserDialog.png)
 
 Then click 'Create user'. This will create the user in Cognito, and send the user and invitation matching the one you received when first provisioning NPK. Have the user follow the instructions to log in and set a new password, after which they'll be able to use NPK in its entirety.
 
