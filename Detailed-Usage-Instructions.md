@@ -6,11 +6,11 @@ NPK was built to be easy to install, but it still has a lot of moving parts that
 
 NPK supports using custom URLs for your deployment, which requires you to already have a functional route53 hosted zone. Here's the one used by the project, for reference:
 
-![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/hostedZone.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/hostedZone.png)
 
 Once this hosted zone is configured, we can populate npk-settings.json as follows:
 
-![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/hostedZoneSettings.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/hostedZoneSettings.png)
 
 Note how the hosted zone ID from route 53 is used as the 'route53Zone' value, and the custom URLs under 'dnsNames' are both beneath 'npkproject.io'.
 
@@ -30,7 +30,7 @@ NVidia publishes AMIs which are pre-built with OCL drivers needed by Hashcat. In
 
 By default, AWS is very restrictive about the number of GPU-powered instances you can run on new accounts. NPK will check your current account limits during deployment, but in order to use more than one instance for your campaigns, you'll typically need to request an increase to your limits. Click the following link to submit the increase request: https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-ec2-spot-instances
 
-![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/limitIncreaseRequest.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/limitIncreaseRequest.png)
 
 You'll receive an email from AWS when the request has been processed. Once the limit has been raised, you'll need to run `deploy.sh` from inside the Terraform folder to update your limits within NPK, after which you'll able to execute campaigns with the largest instance types (.16xlarge) and with more than one instance.
 
@@ -50,7 +50,7 @@ Mask attacks can be used alone or in combination with wordlist attacks. To build
 
 New in NPK v2, you can specify custom arguments and directly provide masks without using the mask builder. While arguments can be combined with other attack types, a manual mask can only be executed independently. Since this can fundamentally alter how Hashcat runs, a field at the bottom shows the exact command that NPK will run. Before using a new argument or mask for the first time, it is strongly recommended that you copy/paste the 'Cracking Command' into a local terminal to verify that there are no errors.
 
-![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/manualCommands.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/manualCommands.png)
 
 ## Target Hash Files
 
@@ -68,7 +68,7 @@ Keep in mind that these durations are **estimates**. It's recommended that you a
 
 Immediately after a campaign starts, the cracking nodes will start posting results to the 'File Management' page.
 
-![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/fileManagement.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/fileManagement.png)
 
 'cracked-hashes' contains hashes where plaintext values were recovered.
 'debug.log' contains the detailed logging from the cracking node. If there are any errors with your hash file or campaign configuration which cause the node to fail, they will show up at the very bottom of this file.
