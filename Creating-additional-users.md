@@ -6,7 +6,7 @@ NPK uses AWS Cognito for managing user accounts and authentication, which makes 
 # Using the NPK User Management view
 Administrators in NPK can create new users via the User Management view, accessible from the sidebar, and clicking 'Add User'.
 
-![Image](https://github.com/c6fc/npk/raw/master/readme-content/userManagement.png)
+![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/userManagement.png)
 
 You will then be presented with a 'New User' modal, which prompts for the new user's email address, and whether they should be created as an Administrator user. Provide the requested details, and click 'Save'.
 
