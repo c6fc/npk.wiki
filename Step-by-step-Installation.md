@@ -8,7 +8,6 @@ To get started, log into the AWS account that you want to deploy NPK to, and cli
 
 ![cloudshell_icon](https://user-images.githubusercontent.com/143415/156901055-5107d4b2-c5b4-4ca5-8454-57e7504e2316.png)
 
-
 This will open a web-based terminal that you will use. It may take 2-3 minutes to start, but once it does, paste or type the following command into the terminal:
 
 ```curl https://npkproject.io/cloudshell_install.sh | sudo bash```
