@@ -2,37 +2,27 @@
 
 NPK was built to be easy to install, but it still has a lot of moving parts that can take a little effort to get working just right. Here's a full breakdown of all the steps needed to get NPK fully up and running for production workloads.
 
-## Custom URLs
-
-NPK supports using custom URLs for your deployment, which requires you to already have a functional route53 hosted zone. Here's the one used by the project, for reference:
-
-![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/hostedZone.png)
-
-Once this hosted zone is configured, we can populate npk-settings.json as follows:
-
-![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/hostedZoneSettings.png)
-
-Note how the hosted zone ID from route 53 is used as the 'route53Zone' value, and the custom URLs under 'dnsNames' are both beneath 'npkproject.io'.
-
 ## Initial deployment
 
-Once the config file is populated, running `./deploy.sh` from the `terraform` directory handles the deployment of all the supporting infrastructure. This takes about 20 minutes to complete on average, but you'll receive an email afterward with the link to your deployment, as well as the credentials for the first user.
+To get started, log into the AWS account that you want to deploy NPK to, and click the AWS CloudShell icon in the top right corner. This will open a web-based terminal that you will use. It may take 2-3 minutes to start, but once it does, paste or type the following command into the terminal:
 
-Note that when changing your password after first login, the password must be at least 12 characters long.
+```curl https://npkproject.io/cloudshell_install.sh | sudo bash```
 
-## Subscribe to NVidia AMIs
+Your CloudShell will install all the prerequisites and kick off the interactive setup. Fill in the details based on how you'd like your deployment configured, and then enter 'Y' when asked if you want to deploy immediately.
 
-NVidia publishes AMIs which are pre-built with OCL drivers needed by Hashcat. In order to use them, you must first subscribe to them. Click this link: https://aws.amazon.com/marketplace/server/procurement?productId=e6724620-3ffb-4cc9-9690-c310d8e794ef then click 'Continue to Subscribe'. You'll receive an email from AWS confirming your subscription.
+(If you hit 'no', or need to deploy again later, you can do so with `npm run deploy`)
 
-**NOTE: If you skip this step, your campaign cracking nodes will never start.**
+After configuring interactively, NPK takes about 20 minutes to deploy on average, but you'll receive an email afterward with the link to your deployment, as well as the credentials for the first user. Note that when changing your password after first login, the password must be at least 12 characters long.
 
-## EC2 Spot Instance Limits
+## You are permitted zero GPU spot instances across all types and regions
 
-By default, AWS is very restrictive about the number of GPU-powered instances you can run on new accounts. NPK will check your current account limits during deployment, but in order to use more than one instance for your campaigns, you'll typically need to request an increase to your limits. Click the following link to submit the increase request: https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-ec2-spot-instances
+By default, AWS is very restrictive about the number of GPU-powered instances you can run on new accounts. NPK will check your current account limits during deployment, and you may be told to increase to your limits. You can submit an instance limit raise request following link: https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-ec2-spot-instances
 
-![Image](https://raw.githubusercontent.com/c6fc/npk/main/readme-content/limitIncreaseRequest.png)
+![limit_raise_request](https://user-images.githubusercontent.com/143415/156900902-3deac93b-29c1-40af-88fb-f8d75cd73e52.png)
 
-You'll receive an email from AWS when the request has been processed. Once the limit has been raised, you'll need to run `deploy.sh` from inside the Terraform folder to update your limits within NPK, after which you'll able to execute campaigns with the largest instance types (.16xlarge) and with more than one instance.
+**Note: ** As of December 2021, many limit raise requests are being rejected even for very minimal increases. If you are attempting to deploy NPK for a company, you can often get better results by engaging your AWS account manager to advocate on your behalf.
+
+You'll receive an email from AWS when the request has been processed. Once the limit has been raised, you'll need to re-run the installation script (there's no need to destroy your environment first) to pick up your new limits.
 
 # Creating Campaigns
 
