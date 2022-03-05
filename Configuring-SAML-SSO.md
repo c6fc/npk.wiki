@@ -23,3 +23,10 @@ Then save your configuration. Once the application is created in your identity p
 
 ![idp_metadata](https://user-images.githubusercontent.com/143415/156901277-1faed98f-8324-448c-bf6f-f0f5778707e6.png)
 
+If you've copied the link address, update your npk-settings.json file to set `sAMLMetadataUrl` to the URL you copied. If you downloaded the file, save the contents to your CloudShell somewhere, and set `sAMLMetadataFile` to the absolute path of the XML file.
+
+![npk_settings_saml](https://user-images.githubusercontent.com/143415/156901592-982e6337-bb9d-4bc8-8212-4ab4802719d3.png)
+
+Once set, run `npm run deploy` to pick up the changes and apply them to your deployment. When finished, your NPK login page will show a 'Login with SAML' button that your users can click to log in with SAML!
+
+![signin_with_saml](https://user-images.githubusercontent.com/143415/156901699-1b32af4e-99e2-4cb1-be4d-be0ee8a1de98.png)
