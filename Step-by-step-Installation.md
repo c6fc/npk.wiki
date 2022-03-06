@@ -2,7 +2,7 @@
 
 NPK was built to be easy to install, but it still has a lot of moving parts that can take a little effort to get working just right. Here's a full breakdown of all the steps needed to get NPK fully up and running for production workloads.
 
-## Initial deployment
+## Cloudshell deployment (easiest)
 
 To get started, log into the AWS account that you want to deploy NPK to, and click the AWS CloudShell icon in the top right corner.
 
@@ -14,12 +14,19 @@ This will open a web-based terminal that you will use. It may take 2-3 minutes t
 
 ![cloudshell_oneliner](https://user-images.githubusercontent.com/143415/156902079-670f7386-ce60-4e9f-8ef0-2429eb906261.png)
 
-
 Your CloudShell will install all the prerequisites and kick off the interactive setup. Fill in the details based on how you'd like your deployment configured, and then enter 'Y' when asked if you want to deploy immediately.
 
 (If you hit 'no', or need to deploy again later, you can do so with `npm run deploy`)
 
 After configuring interactively, NPK takes about 20 minutes to deploy on average, but you'll receive an email afterward with the link to your deployment, as well as the credentials for the first user. Note that when changing your password after first login, the password must be at least 12 characters long.
+
+## Manual deployment (harder)
+
+1. Install node.js 17 or higher, cmake 3 or higher, a C++ compiler compatible with your distribution.
+2. Clone the repo. We'll refer to the cloned folder as the `npk` folder.
+3. Inside the `npk` folder, run `npm install`
+4. Configure your AWS credential source so that `aws sts get-caller-identity` shows the account you want to use.
+5. Run `npm run deploy`.
 
 ## You are permitted zero GPU spot instances across all types and regions
 
