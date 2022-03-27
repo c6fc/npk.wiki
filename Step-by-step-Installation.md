@@ -14,7 +14,9 @@ This will open a web-based terminal that you will use. It may take 2-3 minutes t
 
 ![cloudshell_oneliner](https://user-images.githubusercontent.com/143415/160295789-7b4f21fa-4ac3-4900-b78a-7a974b9f48ac.png)
 
-Your CloudShell will install all the prerequisites and kick off the interactive setup. Fill in the details based on how you'd like your deployment configured, and then enter 'Y' when asked if you want to deploy immediately.
+Your CloudShell will install all the prerequisites and kick off the interactive setup. Fill in the details based on how you'd like your deployment configured, and then enter 'Y' when asked if you want to deploy immediately. When finished, you'll be dropped to a custom prompt that you can use to interact with NPK:
+
+![deployed_prompt](https://user-images.githubusercontent.com/143415/160296855-d2b5a383-445f-44a7-8a06-0051ad215536.png)
 
 (If you hit 'no', or need to deploy again later, you can do so with `npm run deploy`)
 
