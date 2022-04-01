@@ -12,9 +12,9 @@ No. NPK is AWS-only.
 
 ## The README suggests that I use a dedicated AWS account to deploy NPK. Why is this?
 
-It's best practice to separate any stand-alone services into separate AWS accounts anyway. Given that NPK has no reason to reside alongside other workloads or data, it's a best practice that you should align with. Having a distinct account also makes it easier to monitor costs, be confident about what resources belong to NPK and which belong to other components, and reduces the risk of data compromise if vulnerabilities are found.
+It's best practice to separate any stand-alone services into separate AWS accounts anyway. Given that NPK has no reason to reside alongside your other workloads or data, this is a best practice that you should align with. Having a distinct account also makes it easier to monitor costs, to be confident that a given cloud resources belongs to NPK and not to some other service in your environment, and reduces the risk of data compromise if vulnerabilities are found.
 
-You might say that it's inconvenient, especially for testing, but just do it.
+You might say that it's inconvenient, especially if you're just deploying it for testing, but don't be lazy and just do it.
 
 ## What region should I pick?
 
