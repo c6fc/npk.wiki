@@ -18,14 +18,14 @@ You might say that it's inconvenient, especially if you're just deploying it for
 
 ## What region should I pick?
 
-You should pick whatever region you'll be running campaigns from most often, or whichever region has the highest GPU instance limit. `us-west-2` tends to be cheapest, which can be a good fall-back if you're not sure. At the end of the day though, doing it wrong will only cost you a few cents per campaign. It's generally not worth stressing about.
+You should pick whatever region you'll be running campaigns from most often, or whichever region has the highest GPU instance limit. `us-west-2` tends to be cheapest, which can be a good fall-back if you're not sure. At the end of the day though, doing it wrong will only cost the typical user a few cents per campaign. It's generally not worth stressing about.
 
-## The performance numbers shown the the campaign builder are lower than benchmarks show. What gives?
+## The performance numbers shown the the campaign builder are much lower than other benchmarks show. What gives? Is NPK slow?
 
-Hashcat benchmarks show the performance of mask-only attacks. NPK shows wordlist performance numbers by default, but the numbers and calculations will adjust automatically if you select only a mask attack.
+Hashcat benchmarks only show the performance of mask-only attacks, which are the fastest attack type. NPK shows wordlist performance numbers by default, but the numbers and calculations will adjust automatically to numbers you're more familiar with if you select only a mask attack. Hashcat performs just as well in NPK as it does anywhere else.
 
 ## My campaign was outbid. Why don't you use defined duration spot requests for cracking jobs, and why don't you use the 'maintain' option?
 
-Defined duration spot requests last for a pre-defined period, and you pay for it whether you use it or not. If you build a 6-hour campaign that runs for 20 minutes, or worse that errors out, you're out for the full 6 hours. Yes, the risk of being outbid is higher, but you're fare more likely to end early than you are to get outbid.
+Defined duration spot requests last for a pre-defined period, and you pay for it whether you use it or not. If you build a 6-hour campaign that runs for 20 minutes, or worse that errors out, you're out for the full 6 hours. Yes, the risk of being outbid is higher, but you're far more likely to end early than you are to get outbid.
 
 The 'maintain' option for spot fleet requests tells EC2 to spin up new instances to replace failed ones. Since nodes can't resume an active campaign, a new node that came online would start cracking from scratch. It would also mean that nodes the shut down after a campaign completes would just get spun back up for no benefit.
