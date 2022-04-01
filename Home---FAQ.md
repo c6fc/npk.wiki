@@ -1,4 +1,4 @@
-Welcome to the npk wiki!
+Welcome to the NPK wiki!
 
 # Frequently Asked Questions
 
