@@ -24,3 +24,8 @@ You should pick whatever region you'll be running campaigns from most often, or 
 
 Hashcat benchmarks show the performance of mask-only attacks. NPK shows wordlist performance numbers by default, but the numbers and calculations will adjust automatically if you select only a mask attack.
 
+## My campaign was outbid. Why don't you use defined duration spot requests for cracking jobs, and why don't you use the 'maintain' option?
+
+Defined duration spot requests last for a pre-defined period, and you pay for it whether you use it or not. If you build a 6-hour campaign that runs for 20 minutes, or worse that errors out, you're out for the full 6 hours. Yes, the risk of being outbid is higher, but you're fare more likely to end early than you are to get outbid.
+
+The 'maintain' option for spot fleet requests tells EC2 to spin up new instances to replace failed ones. Since nodes can't resume an active campaign, a new node that came online would start cracking from scratch. It would also mean that nodes the shut down after a campaign completes would just get spun back up for no benefit.
